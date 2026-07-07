@@ -1,0 +1,6 @@
+{
+    "name": "araild/site",
+    "require": {
+        "phpmailer/phpmailer": "^7.1"
+    }
+}

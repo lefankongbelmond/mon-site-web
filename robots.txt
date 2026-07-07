@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /includes/
+Disallow: /config/
+Disallow: /database/
+Disallow: /api/
+Disallow: /uploads/cv/
+
+Sitemap: https://www.araild.com/sitemap.xml

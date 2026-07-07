@@ -1,0 +1,8 @@
+# Empêche l'exécution de tout script dans les dossiers d'upload (sécurité anti-webshell)
+<IfModule mod_php.c>
+    php_flag engine off
+</IfModule>
+<FilesMatch "\.(php|php5|phtml|pl|py|cgi|sh)$">
+    Require all denied
+</FilesMatch>
+Options -Indexes -ExecCGI

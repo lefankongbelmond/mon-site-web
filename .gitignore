@@ -1,0 +1,10 @@
+/config/database.local.php
+/uploads/pdf/*
+!/uploads/pdf/.gitkeep
+/uploads/photos/*
+!/uploads/photos/.gitkeep
+/uploads/cv/*
+!/uploads/cv/.gitkeep
+.DS_Store
+Thumbs.db
+*.log

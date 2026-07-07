@@ -1,0 +1,55 @@
+# =====================================================
+# ARAILD — Configuration Apache (compatible LWS mutualisé)
+# =====================================================
+
+# Forcer HTTPS et www (à adapter selon config LWS)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # URLs propres : /programme-detail.php?slug=xxx -> /programmes/xxx
+    RewriteRule ^programmes/([a-z0-9-]+)/?$ programme-detail.php?slug=$1 [L,QSA]
+    RewriteRule ^actualites/([a-z0-9-]+)/?$ article.php?slug=$1 [L,QSA]
+    RewriteRule ^sitemap\.xml$ sitemap.php [L]
+
+    # Empêcher l'accès direct aux dossiers sensibles
+    RewriteRule ^(config|includes|database)/ - [F,L]
+</IfModule>
+
+# Interdire la liste des répertoires
+Options -Indexes
+
+# Protéger les fichiers sensibles
+<FilesMatch "\.(sql|log|env|md)$">
+    Require all denied
+</FilesMatch>
+
+# En-têtes de sécurité
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# Compression et cache navigateur (performance / Core Web Vitals)
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType image/webp "access plus 1 month"
+    ExpiresByType text/css "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+</IfModule>
+
+# Page d'erreur 404 personnalisée
+ErrorDocument 404 /404.php
+
+DirectoryIndex index.php
