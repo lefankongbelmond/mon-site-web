@@ -55,6 +55,16 @@ p { margin: 0 0 1em; }
 a { color: var(--blue); text-decoration: none; transition: color .25s ease; }
 a:hover { color: var(--green); }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 2px;
+}
+
 img { max-width: 100%; display: block; }
 
 ul { padding-left: 1.2em; }
@@ -210,7 +220,8 @@ section.tight { padding: 64px 0; }
     list-style: none;
     margin: 0;
 }
-.has-dropdown:hover .dropdown { opacity: 1; visibility: visible; transform: translateY(4px); }
+.has-dropdown:hover .dropdown,
+.has-dropdown:focus-within .dropdown { opacity: 1; visibility: visible; transform: translateY(4px); }
 .dropdown li a {
     display: block;
     padding: 10px 14px;
